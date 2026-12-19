@@ -1,0 +1,89 @@
+<!-- 5KBS JSArmor workspace; shared shell and theme are supplied by the host. -->
+<div class="container">
+<div class="panel">
+<div class="panel-header">
+<div class="panel-title">Workspace</div>
+<div class="main-mode-tabs">
+<button class="mode-btn active button" id="btn-mode-text" type="button">Text Input</button>
+<button class="mode-btn button" id="btn-mode-batch" type="button">Batch Files</button>
+</div>
+</div>
+<div class="workspace-content" id="view-text">
+<div class="text-tabs">
+<button class="text-tab-btn active button" id="btn-tab-source" type="button">Source Code</button>
+<button class="text-tab-btn button" id="btn-tab-result" type="button">Result</button>
+</div>
+<div class="textarea-container" id="container-source">
+<textarea id="code-source" placeholder="/* Paste your original JavaScript here... */" rows="8"></textarea>
+</div>
+<div class="textarea-container" id="container-result" data-tool-style="display: none">
+<textarea id="code-result" placeholder="/* Obfuscated output will appear here... */" readonly="" rows="8"></textarea>
+<div class="text-actions-bar">
+<button class="action-btn button" id="btn-copy-text" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" ry="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                    Copy Code
+                                </button>
+<button class="action-btn button" id="btn-download-text" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
+                                    Download UTF-8 File
+                                </button>
+</div>
+</div>
+</div>
+<div class="workspace-content" id="view-batch">
+<div class="upload-zone" id="drop-zone">
+<svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+<h3>Drag &amp; Drop Files</h3>
+<p>or click to browse from your computer</p>
+<button class="btn btn-outline button" id="btn-browse-files" type="button">Select Files</button>
+<input accept=".js" id="file-input" multiple="" data-tool-style="display: none" type="file"/>
+</div>
+<div data-tool-style="display: flex">
+<button class="btn btn-primary button" id="btn-download-all" data-tool-style="display: none" type="button">
+                                Download all
+                            </button>
+</div>
+<div class="file-list" id="file-list-container">
+</div>
+</div>
+</div>
+<div class="panel">
+<div class="panel-header">
+<div class="panel-title">Global Settings</div>
+</div>
+<div class="settings-content">
+<div class="control-group">
+<label class="control-label">Structural Protection Preset</label>
+<select class="input-glass" id="preset-select">
+<option value="low">Low (Minify &amp; Basic Mangling)</option>
+<option selected="" value="medium">Medium (String Encryption &amp; Basic Flattening)</option>
+<option value="high">High (Aggressive Control Flow Flattening)</option>
+</select>
+</div>
+<div class="control-group">
+<label class="control-label">Custom Variable Rename</label>
+<input autocomplete="off" class="input-glass" id="custom-rename-input" placeholder="e.g., appContext" type="text"/>
+</div>
+<div class="control-group">
+<label class="control-label">Domain Lock</label>
+<input class="input-glass" id="domain-lock-input" placeholder="e.g., example.com, app.com" type="text"/>
+<div class="domain-tags-wrapper" id="domain-tags-container"></div>
+</div>
+<div class="control-group">
+<label class="control-label">Advanced Payload Options</label>
+<label class="checkbox-wrapper">
+<input id="dead-code-checkbox" type="checkbox"/>
+<span class="checkbox-label">Dead Code Injection</span>
+</label>
+<label class="checkbox-wrapper">
+<input id="crash-debug-checkbox" type="checkbox"/>
+<span class="checkbox-label">Crash / Anti-Debug Traps</span>
+</label>
+</div>
+<button class="btn btn-primary btn-large button primary" id="btn-execute" type="button">
+<svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span id="btn-execute-text">Execute Build</span>
+</button>
+</div>
+</div>
+</div>

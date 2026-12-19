@@ -1,0 +1,7 @@
+# JSArmor
+
+> Obfuscate JavaScript locally. Choose a preset, inspect the output and save the transformed file.
+
+- [Open the app](https://jsarmor.kio.run/#app)
+- [Tiếng Việt](https://jsarmor.kio.run/vi/)
+- [5KBS](https://www.5kbs.com/en/app/jsarmor)

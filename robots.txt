@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jsarmor.kio.run/sitemap.xml
